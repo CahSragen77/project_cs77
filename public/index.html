@@ -364,6 +364,17 @@
       }
     }
 
+    
+
+    const qCat = new URLSearchParams(location.search).get("kategori")?.replace(/-/g, " ");
+    if (qCat) {
+      currentCat = qCat;
+      document.querySelectorAll("#menuBar button").forEach(b =>
+      b.classList.toggle("active", b.dataset.cat === currentCat)
+      );
+    }
+
+
     function renderAll() {
       // Render Logo
       const logoBox = document.getElementById("headerLogo");
