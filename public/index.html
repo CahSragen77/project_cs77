@@ -19,6 +19,9 @@
   <meta name="twitter:title" content="Project CS77 — Pusat Aplikasi Web & Otomasi Bisnis" />
   <meta name="twitter:description" content="Kumpulan aplikasi web operasional toko, laporan keuangan, dan jasa pembuatan aplikasi custom." />
 
+  <link rel="canonical" id="canonicalLink" href="https://project-cs77.pages.dev/" />
+
+
   <!-- Structured Data JSON-LD: LocalBusiness & Product -->
   <script type="application/ld+json">
   {
@@ -385,6 +388,8 @@
           logoBox.innerHTML = `<img src="${formatDriveUrl(state.settings.logoUrl)}" alt="Logo CS77" />`;
         }
       }
+      updateCanonicalAndMeta();
+
 
       // Render Featured
       const featured = state.apps.filter(a => a.isFeatured);
@@ -554,8 +559,61 @@
       });
       if (res.ok) { loadData(); alert("Logo & Info Tentang CS77 berhasil diperbarui!"); }
     }
+      const params = new URLSearchParams(location.search);
+const qPage = params.get("halaman");
+const qCat = params.get("kategori")?.replace(/-/g, " ");
+const qApp = params.get("app");
+
+if (qPage === "tentang-cs77") {
+  currentCat = "TENTANG";
+  renderAll();
+} else if (qCat) {
+  currentCat = qCat;
+  renderAll();
+}
+
+if (qApp) {
+  const target = state.apps.find((a) => a.id === qApp);
+  if (target?.sourceType === "embed") openEmbed(target.id);
+}
 
     loadData();
+
+    function updateCanonicalAndMeta() {
+  const baseUrl = `${location.origin}${location.pathname}`;
+  let canonicalUrl = baseUrl;
+  let pageTitle = "Project CS77 — Pusat Aplikasi Web & Otomasi Bisnis";
+
+  if (currentCat === "TENTANG") {
+    canonicalUrl = `${baseUrl}?halaman=tentang-cs77`;
+    pageTitle = "Tentang CS77 — Project CS77";
+  } else if (currentCat && currentCat !== "SEMUA") {
+    const slug = currentCat.trim().toLowerCase().replace(/\s+/g, "-");
+    canonicalUrl = `${baseUrl}?kategori=${encodeURIComponent(slug)}`;
+    pageTitle = `${currentCat} — Project CS77`;
+  }
+
+  const canonicalEl = document.getElementById("canonicalLink");
+  if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
+
+  document.title = pageTitle;
+
+  // Sinkronisasi og:url agar preview saat di-share ikut akurat
+  let ogUrl = document.querySelector('meta[property="og:url"]');
+  if (!ogUrl) {
+    ogUrl = document.createElement("meta");
+    ogUrl.setAttribute("property", "og:url");
+    document.head.appendChild(ogUrl);
+  }
+  ogUrl.setAttribute("content", canonicalUrl);
+
+  // Update address bar tanpa reload
+  if (location.href !== canonicalUrl) {
+    history.replaceState(null, "", canonicalUrl);
+  }
+}
+
+    
   </script>
 </body>
 </html>
