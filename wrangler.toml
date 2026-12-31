@@ -7,4 +7,5 @@ directory = "./public"
 
 [[kv_namespaces]]
 binding = "CS77_KV"
-id = id = "4d698769dc6141a09d81258d046c7a13"
+id = "4d698769dc6141a09d81258d046c7a13"
+
