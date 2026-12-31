@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project CS77 — Pusat Aplikasi Web & Otomasi Bisnis</title>
+  <meta name="description" content="Kreasikan visi Anda, biarkan sistem kami menghemat waktu Anda. Kumpulan aplikasi web analisis data toko, laporan keuangan, entry data, dan kerja harian oleh CS77." />
+  <meta name="keywords" content="Project CS77, aplikasi web custom, analisis data toko, laporan keuangan, otomasi ritel, Bandung Barat, Cah Sragen 77" />
+  <meta name="author" content="CS77 - Yudi Dwiranto" />
+
+  <!-- OpenGraph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project CS77 — Pusat Aplikasi Web & Otomasi Bisnis" />
+  <meta property="og:description" content="Kreasikan visi Anda, biarkan sistem kami menghemat waktu Anda. Portofolio aplikasi ritel, keuangan, dan produktivitas." />
+  <meta property="og:image" content="https://project-cs77.pages.dev/logo-cs77.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project CS77 — Pusat Aplikasi Web & Otomasi Bisnis" />
+  <meta name="twitter:description" content="Kumpulan aplikasi web operasional toko, laporan keuangan, dan jasa pembuatan aplikasi custom." />
+
+  <!-- Structured Data JSON-LD: LocalBusiness & Product -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "name": "Project CS77",
+        "description": "Jasa pembuatan aplikasi web custom, otomasi operasional ritel, dan sistem laporan keuangan.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bandung Barat",
+          "addressRegion": "Jawa Barat",
+          "addressCountry": "ID"
+        },
+        "areaServed": "Bandung Raya & Indonesia",
+        "priceRange": "Rp 250.000 - Rp 5.000.000"
+      },
+      {
+        "@type": "Product",
+        "name": "Paket Aplikasi Web Custom CS77",
+        "description": "Pengembangan web app responsif untuk analisis data toko, kasir, dan laporan keuangan.",
+        "brand": { "@type": "Brand", "name": "CS77" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "IDR",
+          "lowPrice": "250000",
+          "highPrice": "5000000",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --neon-cyan: #00f0ff;
+      --neon-orange: #ff6b00;
+      --neon-blue: #2563eb;
+      --border-glow: 0 0 12px rgba(0, 240, 255, 0.45);
+      --border-color: rgba(0, 240, 255, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --neon-cyan: #0284c7;
+      --neon-orange: #ea580c;
+      --border-glow: 0 4px 14px rgba(2, 132, 199, 0.25);
+      --border-color: #0284c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.25s, color 0.25s; line-height: 1.5; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 14px 20px; background: var(--surface); border-radius: 16px;
+      border: 1.5px solid var(--border-color); box-shadow: var(--border-glow);
+      flex-wrap: wrap;
+    }
+    .logo-wrap {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-box {
+      width: 64px; height: 64px; border-radius: 14px;
+      background: #ffffff; /* Latar cerah agar logo CS77 selalu jelas */
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border: 2px solid var(--neon-orange); box-shadow: 0 0 12px rgba(255, 107, 0, 0.5);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .brand-title {
+      font-size: 1.7rem; font-weight: 800; letter-spacing: 1px;
+      color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+    }
+    .tagline { font-size: 0.85rem; color: var(--muted); max-width: 460px; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .clock-box {
+      font-family: monospace; font-size: 1.15rem; font-weight: 700;
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--border-color); background: rgba(0, 240, 255, 0.08);
+      color: var(--neon-cyan);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--border-color);
+      background: transparent; color: var(--text); font-weight: 600; cursor: pointer;
+      transition: all 0.2s; font-size: 0.9rem;
+    }
+    .btn:hover, .btn.active {
+      background: var(--neon-cyan); color: #020617; box-shadow: var(--border-glow);
+    }
+    .btn-orange { border-color: var(--neon-orange); color: var(--neon-orange); }
+    .btn-orange:hover { background: var(--neon-orange); color: #fff; box-shadow: 0 0 12px rgba(255,107,0,0.6); }
+
+    /* Sections */
+    section { margin-top: 22px; }
+    .panel {
+      background: var(--surface); border-radius: 16px; padding: 20px;
+      border: 1.5px solid var(--border-color); box-shadow: var(--border-glow);
+    }
+    .section-title {
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 14px;
+      color: var(--neon-cyan); display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Menu Bar */
+    .menu-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;
+      padding: 12px; background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Grid 4 Kolom Desktop, Responsif di HP */
+    .app-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    @media (max-width: 1024px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .app-grid { grid-template-columns: 1fr; } .brand-title { font-size: 1.35rem; } }
+
+    .app-card {
+      background: var(--bg); border: 1.5px solid var(--border-color);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-card:hover { transform: translateY(-4px); box-shadow: var(--border-glow); }
+    .badge {
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700;
+      padding: 3px 8px; border-radius: 99px; border: 1px solid var(--neon-orange); color: var(--neon-orange);
+    }
+    .app-card h3 { font-size: 1.05rem; margin: 6px 0; }
+    .app-card p { font-size: 0.85rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); width: 100%; max-width: 680px; max-height: 90vh;
+      overflow-y: auto; border-radius: 16px; padding: 22px;
+      border: 2px solid var(--border-color); box-shadow: var(--border-glow);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg); color: var(--text); font-size: 0.9rem;
+    }
+    iframe.embed-frame { width: 100%; height: 420px; border: none; border-radius: 10px; background: #fff; }
+
+    /* Footer Kerjasama */
+    footer {
+      margin-top: 28px; padding: 22px; border-radius: 16px; text-align: center;
+      background: var(--surface); border: 1.5px solid var(--neon-orange);
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-box" id="headerLogo">
+          <strong style="color:#0044cc;font-size:1.1rem;">CS<span style="color:#ff6b00">77</span></strong>
+        </div>
+        <div>
+          <h1 class="brand-title">Project CS77</h1>
+          <p class="tagline">Kreasikan Visi Anda, Biarkan Sistem Kami Menghemat Waktu Anda. Solusi aplikasi web custom &amp; otomasi bisnis.</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="clock-box" id="digitalClock">00:00:00 WIB</div>
+        <button class="btn" id="themeToggle">☀️ Light</button>
+        <button class="btn btn-orange" id="adminBtn">🔐 Admin</button>
+      </div>
+    </header>
+
+    <!-- JENDELA KHUSUS: PALING SERING DIPAKAI -->
+    <section class="panel">
+      <div class="section-title">
+        <span>⚡ Aplikasi Paling Sering Dipakai</span>
+      </div>
+      <div class="app-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- MENU BAR -->
+    <nav class="menu-bar" id="menuBar">
+      <button class="btn active" data-cat="SEMUA">SEMUA</button>
+      <button class="btn" data-cat="analisis data toko">Analisis Data Toko</button>
+      <button class="btn" data-cat="laporan keuangan">Laporan Keuangan</button>
+      <button class="btn" data-cat="entry data">Entry Data</button>
+      <button class="btn" data-cat="kerja harian">Kerja Harian</button>
+      <button class="btn" data-cat="lain-lain">Lain-lain</button>
+      <button class="btn btn-orange" data-cat="TENTANG">Tentang CS77</button>
+    </nav>
+
+    <!-- AREA KONTEN UTAMA -->
+    <section class="panel" id="mainContentArea">
+      <div class="section-title"><span id="viewTitle">Semua Aplikasi (Grid 4x4)</span></div>
+      <div class="app-grid" id="appsGrid"></div>
+      <div id="aboutView" style="display:none; line-height:1.8;"></div>
+    </section>
+
+    <!-- INFORMASI KERJASAMA -->
+    <footer>
+      <h2 style="color:var(--neon-orange); margin-bottom:8px;">Tertarik Membeli atau Membuat Aplikasi Custom?</h2>
+      <p style="color:var(--muted); max-width:650px; margin:0 auto 14px;">
+        CS77 membuka peluang kerjasama untuk pembuatan aplikasi web ritel, laporan keuangan, dashboard sekolah/UMKM, serta otomasi data sesuai kebutuhan bisnis Anda.
+      </p>
+      <a href="https://wa.me/6281234567890?text=Halo%20CS77%2C%20saya%20tertarik%20diskusi%20pembuatan%20aplikasi%20web." target="_blank" class="btn btn-orange" style="text-decoration:none; display:inline-block;">
+        💬 Hubungi via WhatsApp
+      </a>
+    </footer>
+  </div>
+
+  <!-- MODAL EMBED / PREVIEW -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal" style="max-width:900px;">
+      <div class="section-title">
+        <span id="previewTitle">Preview Aplikasi</span>
+        <button class="btn" onclick="closeModal('previewModal')">Tutup</button>
+      </div>
+      <div id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN PANEL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="section-title">
+        <span>Panel Admin CS77</span>
+        <button class="btn" onclick="closeModal('adminModal')">Tutup</button>
+      </div>
+
+      <!-- Form Login -->
+      <div id="loginBox">
+        <div class="form-group">
+          <label>Username Admin</label>
+          <input type="text" id="adminUser" placeholder="Masukkan username" />
+        </div>
+        <div class="form-group">
+          <label>Password Admin</label>
+          <input type="password" id="adminPass" placeholder="Masukkan password" />
+        </div>
+        <button class="btn btn-orange" onclick="loginAdmin()">Masuk ke Panel</button>
+        <p id="loginErr" style="color:#ef4444; margin-top:8px; font-size:0.85rem;"></p>
+      </div>
+
+      <!-- Dashboard Admin -->
+      <div id="adminDashboard" style="display:none;">
+        <h3 style="margin-bottom:10px; color:var(--neon-cyan);">1. Tambah / Edit Aplikasi</h3>
+        <input type="hidden" id="editAppId" />
+        <div class="form-group"><label>Nama Aplikasi / Web</label><input id="fName" type="text" /></div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="fCategory">
+            <option value="analisis data toko">analisis data toko</option>
+            <option value="laporan keuangan">laporan keuangan</option>
+            <option value="entry data">entry data</option>
+            <option value="kerja harian">kerja harian</option>
+            <option value="lain-lain">lain-lain</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sumber</label>
+          <select id="fSourceType"><option value="link">Link</option><option value="embed">Embed (Iframe)</option></select>
+        </div>
+        <div class="form-group"><label>URL / Kode Sumber</label><input id="fSourceValue" type="text" placeholder="https://..." /></div>
+        <div class="form-group"><label>Penjelasan Singkat &amp; Cara Kerja</label><textarea id="fDesc" rows="2"></textarea></div>
+        <div class="form-group">
+          <label><input type="checkbox" id="fFeatured" style="width:auto;" /> Tampilkan di Paling Sering Dipakai</label>
+        </div>
+        <button class="btn" onclick="saveApp()">Simpan Aplikasi</button>
+        <button class="btn btn-orange" onclick="resetForm()">Reset Form</button>
+
+        <hr style="margin:20px 0; border-color:var(--border-color);" />
+
+        <h3 style="margin-bottom:10px; color:var(--neon-cyan);">2. Ganti Logo (Link / Google Drive / Embed) &amp; Tentang CS77</h3>
+        <div class="form-group">
+          <label>Tipe Logo</label>
+          <select id="sLogoMode"><option value="link">Link Gambar / Google Drive</option><option value="embed">Kode Embed HTML/SVG</option></select>
+        </div>
+        <div class="form-group"><label>URL Logo / Embed</label><input id="sLogoUrl" type="text" placeholder="https://drive.google.com/file/d/.../view" /></div>
+        <div class="form-group"><label>Judul Tentang CS77</label><input id="sAboutTitle" type="text" /></div>
+        <div class="form-group"><label>Isi Tentang CS77</label><textarea id="sAboutContent" rows="4"></textarea></div>
+        <button class="btn btn-orange" onclick="saveSettings()">Simpan Logo &amp; Info CS77</button>
+        <button class="btn" style="margin-left:8px;" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let state = { apps: [], settings: {} };
+    let currentCat = "SEMUA";
+    let authToken = localStorage.getItem("cs77_token") || "";
+
+    // Konversi otomatis link Google Drive menjadi direct image
+    function formatDriveUrl(url) {
+      if (!url) return "";
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+      return url;
+    }
+
+    // Jam Digital Real-Time
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById("digitalClock").textContent =
+        now.toLocaleTimeString("id-ID", { hour12: false }) + " WIB";
+    }, 1000);
+
+    // Toggle Dark / Light Mode
+    document.getElementById("themeToggle").onclick = function () {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      this.textContent = isDark ? "🌙 Dark" : "☀️ Light";
+    };
+
+    // Fetch Data dari Cloudflare Worker
+    async function loadData() {
+      try {
+        const res = await fetch("/api/data");
+        state = await res.json();
+        renderAll();
+      } catch (e) {
+        console.error("Gagal memuat data:", e);
+      }
+    }
+
+    function renderAll() {
+      // Render Logo
+      const logoBox = document.getElementById("headerLogo");
+      if (state.settings.logoUrl) {
+        if (state.settings.logoMode === "embed") {
+          logoBox.innerHTML = state.settings.logoUrl;
+        } else {
+          logoBox.innerHTML = `<img src="${formatDriveUrl(state.settings.logoUrl)}" alt="Logo CS77" />`;
+        }
+      }
+
+      // Render Featured
+      const featured = state.apps.filter(a => a.isFeatured);
+      document.getElementById("featuredGrid").innerHTML = featured.map(cardHtml).join("") || "<p>Belum ada aplikasi unggulan.</p>";
+
+      // Render Main View
+      const grid = document.getElementById("appsGrid");
+      const about = document.getElementById("aboutView");
+      const title = document.getElementById("viewTitle");
+
+      if (currentCat === "TENTANG") {
+        grid.style.display = "none";
+        about.style.display = "block";
+        title.textContent = state.settings.aboutTitle || "Tentang CS77";
+        about.innerHTML = `<p>${(state.settings.aboutContent || "").replace(/\n/g, "<br/>")}</p>`;
+      } else {
+        about.style.display = "none";
+        grid.style.display = "grid";
+        const filtered = currentCat === "SEMUA" ? state.apps : state.apps.filter(a => a.category === currentCat);
+        title.textContent = currentCat === "SEMUA" ? `Semua Aplikasi (${filtered.length})` : `Kategori: ${currentCat}`;
+        grid.innerHTML = filtered.map(cardHtml).join("") || "<p>Belum ada aplikasi di kategori ini.</p>";
+      }
+
+      // Sync Admin Settings Fields
+      document.getElementById("sLogoMode").value = state.settings.logoMode || "link";
+      document.getElementById("sLogoUrl").value = state.settings.logoUrl || "";
+      document.getElementById("sAboutTitle").value = state.settings.aboutTitle || "";
+      document.getElementById("sAboutContent").value = state.settings.aboutContent || "";
+    }
+
+    function cardHtml(app) {
+      const adminBtns = authToken
+        ? `<button class="btn" onclick="editApp('${app.id}')">Edit</button>
+           <button class="btn btn-orange" onclick="deleteApp('${app.id}')">Hapus</button>`
+        : "";
+      const openBtn = app.sourceType === "embed"
+        ? `<button class="btn" onclick="openEmbed('${app.id}')">Buka Embed</button>`
+        : `<a class="btn" href="${app.sourceValue}" target="_blank" style="text-decoration:none;">Buka App ↗</a>`;
+
+      return `
+        <div class="app-card">
+          <div>
+            <span class="badge">${app.category}</span>
+            <h3>${app.name}</h3>
+            <p>${app.description}</p>
+          </div>
+          <div class="card-actions">${openBtn}${adminBtns}</div>
+        </div>
+      `;
+    }
+
+    // Menu Filter
+    document.querySelectorAll("#menuBar button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#menuBar button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.getAttribute("data-cat");
+        renderAll();
+      };
+    });
+
+    function openEmbed(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      document.getElementById("previewTitle").textContent = app.name;
+      document.getElementById("previewBody").innerHTML = app.sourceValue.startsWith("<")
+        ? app.sourceValue
+        : `<iframe class="embed-frame" src="${app.sourceValue}"></iframe>`;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    // Admin Auth
+    document.getElementById("adminBtn").onclick = () => {
+      document.getElementById("adminModal").classList.add("open");
+      toggleAdminUI();
+    };
+
+    function toggleAdminUI() {
+      document.getElementById("loginBox").style.display = authToken ? "none" : "block";
+      document.getElementById("adminDashboard").style.display = authToken ? "block" : "none";
+    }
+
+    async function loginAdmin() {
+      const username = document.getElementById("adminUser").value;
+      const password = document.getElementById("adminPass").value;
+      const res = await fetch("/api/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        authToken = data.token;
+        localStorage.setItem("cs77_token", authToken);
+        document.getElementById("loginErr").textContent = "";
+        toggleAdminUI();
+        renderAll();
+      } else {
+        document.getElementById("loginErr").textContent = data.message;
+      }
+    }
+
+    function logoutAdmin() {
+      authToken = "";
+      localStorage.removeItem("cs77_token");
+      toggleAdminUI();
+      renderAll();
+    }
+
+    async function saveApp() {
+      const payload = {
+        id: document.getElementById("editAppId").value || undefined,
+        name: document.getElementById("fName").value,
+        category: document.getElementById("fCategory").value,
+        sourceType: document.getElementById("fSourceType").value,
+        sourceValue: document.getElementById("fSourceValue").value,
+        description: document.getElementById("fDesc").value,
+        isFeatured: document.getElementById("fFeatured").checked
+      };
+      const res = await fetch("/api/apps", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${authToken}` },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) { resetForm(); loadData(); alert("Aplikasi tersimpan!"); }
+    }
+
+    function editApp(id) {
+      const a = state.apps.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("editAppId").value = a.id;
+      document.getElementById("fName").value = a.name;
+      document.getElementById("fCategory").value = a.category;
+      document.getElementById("fSourceType").value = a.sourceType;
+      document.getElementById("fSourceValue").value = a.sourceValue;
+      document.getElementById("fDesc").value = a.description;
+      document.getElementById("fFeatured").checked = !!a.isFeatured;
+      document.getElementById("adminModal").classList.add("open");
+      toggleAdminUI();
+    }
+
+    async function deleteApp(id) {
+      if (!confirm("Yakin hapus aplikasi ini?")) return;
+      const res = await fetch(`/api/apps/${id}`, {
+        method: "DELETE", headers: { "Authorization": `Bearer ${authToken}` }
+      });
+      if (res.ok) loadData();
+    }
+
+    function resetForm() {
+      ["editAppId","fName","fSourceValue","fDesc"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fFeatured").checked = false;
+    }
+
+    async function saveSettings() {
+      const payload = {
+        logoMode: document.getElementById("sLogoMode").value,
+        logoUrl: document.getElementById("sLogoUrl").value,
+        aboutTitle: document.getElementById("sAboutTitle").value,
+        aboutContent: document.getElementById("sAboutContent").value
+      };
+      const res = await fetch("/api/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${authToken}` },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) { loadData(); alert("Logo & Info Tentang CS77 berhasil diperbarui!"); }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
