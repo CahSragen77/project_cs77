@@ -150,6 +150,67 @@ export default {
       await env.CS77_KV.put("cs77_data", JSON.stringify(store));
       return jsonResponse({ success: true, settings: store.settings });
     }
+        // Helper: Escape karakter XML agar sitemap selalu valid
+    const escapeXml = (str = "") =>
+      String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+
+    // 6. GET Dynamic Sitemap XML (Sinkron dengan data KV)
+    if (url.pathname === "/sitemap.xml" && method === "GET") {
+      const store = await getStore();
+      const baseUrl = `${url.protocol}//${url.host}`;
+      const today = new Date().toISOString().slice(0, 10);
+
+      const staticUrls = [
+        { loc: `${baseUrl}/`, priority: "1.0", changefreq: "daily" },
+        { loc: `${baseUrl}/?kategori=analisis-data-toko`, priority: "0.8", changefreq: "weekly" },
+        { loc: `${baseUrl}/?kategori=laporan-keuangan`, priority: "0.8", changefreq: "weekly" },
+        { loc: `${baseUrl}/?kategori=entry-data`, priority: "0.8", changefreq: "weekly" },
+        { loc: `${baseUrl}/?kategori=kerja-harian`, priority: "0.8", changefreq: "weekly" },
+        { loc: `${baseUrl}/?kategori=lain-lain`, priority: "0.7", changefreq: "weekly" },
+        { loc: `${baseUrl}/?halaman=tentang-cs77`, priority: "0.7", changefreq: "monthly" },
+        { loc: `${baseUrl}/#kerjasama`, priority: "0.6", changefreq: "monthly" },
+      ];
+
+      const appUrls = (store.apps || [])
+        .filter((app) => app.sourceType === "link" && /^https?:\/\//i.test(app.sourceValue || ""))
+        .map((app) => ({
+          loc: `${baseUrl}/?app=${encodeURIComponent(app.id)}`,
+          priority: app.isFeatured ? "0.9" : "0.6",
+          changefreq: "weekly",
+          title: app.name,
+        }));
+
+      const xmlEntries = [...staticUrls, ...appUrls]
+        .map(
+          (item) => `  <url>
+    <loc>${escapeXml(item.loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${item.changefreq}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`
+        )
+        .join("\n");
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${xmlEntries}
+</urlset>`;
+
+      return new Response(xml, {
+        status: 200,
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+        },
+      });
+    }
+
 
     return env.ASSETS.fetch(request);
   }
