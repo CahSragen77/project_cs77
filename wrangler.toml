@@ -1,0 +1,10 @@
+name = "project-cs77"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[[kv_namespaces]]
+binding = "CS77_KV"
+id = "GANTI_DENGAN_KV_NAMESPACE_ID_ANDA"
